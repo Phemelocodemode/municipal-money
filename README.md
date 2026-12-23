@@ -67,7 +67,7 @@ no custom visuals. On the last page you can type in any municipality.
 
 ## Run it
 
-Tested with Python 3.13 on Windows.
+Tested with Python 3.13 on Windows and Linux.
 
 ```
 python -m venv .venv
