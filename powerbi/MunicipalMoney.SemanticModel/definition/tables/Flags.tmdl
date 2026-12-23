@@ -1,0 +1,29 @@
+table Flags
+	lineageTag: be2f9ba2-17a3-52c2-94fe-02a954f75a96
+
+	column Code
+		dataType: string
+		isHidden
+		lineageTag: 2269a500-92b9-56ea-bc5e-e90472ad5d93
+		summarizeBy: none
+		sourceColumn: code
+
+	column Year
+		dataType: int64
+		lineageTag: 00d4b595-aba6-5ba2-89b3-741c22b19001
+		summarizeBy: none
+		sourceColumn: year
+
+	column Result
+		dataType: string
+		lineageTag: 9b282815-3b84-5521-be4d-780528828637
+		summarizeBy: none
+		sourceColumn: result
+
+	partition Flags = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\flags.parquet"))
+				in
+				    Source

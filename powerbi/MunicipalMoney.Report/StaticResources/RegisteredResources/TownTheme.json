@@ -1,0 +1,82 @@
+{
+  "name": "TownTheme",
+  "dataColors": [
+    "#0E9384",
+    "#8FD3C7",
+    "#F6A26B",
+    "#D6336C",
+    "#B4C0C0",
+    "#FFB3C1",
+    "#BBA9EC",
+    "#8FD9CB"
+  ],
+  "background": "#E5F5F3",
+  "foreground": "#123F42",
+  "foregroundNeutralSecondary": "#4F7072",
+  "tableAccent": "#D6336C",
+  "textClasses": {
+    "title": {
+      "fontFace": "Trebuchet MS",
+      "fontSize": 11,
+      "color": "#123F42"
+    },
+    "label": {
+      "fontFace": "Trebuchet MS",
+      "fontSize": 10,
+      "color": "#123F42"
+    },
+    "callout": {
+      "fontFace": "Trebuchet MS",
+      "fontSize": 22,
+      "color": "#123F42"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#E5F5F3"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#E5F5F3"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  },
+  "foregroundNeutralTertiary": "#4F7072",
+  "backgroundLight": "#FFFFFF",
+  "backgroundNeutral": "#C9E4E1"
+}

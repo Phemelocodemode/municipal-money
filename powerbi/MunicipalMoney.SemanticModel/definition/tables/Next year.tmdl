@@ -1,0 +1,59 @@
+table 'Next year'
+	lineageTag: c4e81050-5f60-5cda-8f28-c12ed5bf0b44
+
+	measure 'Went clean' = CALCULATE(SUM('Next year'[Share]), 'Next year'[Then] = "Clean")
+		formatString: 0%
+		lineageTag: b2b54278-86dc-55d7-8f7a-6158f1b3076d
+
+	measure 'Went good' = CALCULATE(SUM('Next year'[Share]), 'Next year'[Then] = "Good, with findings")
+		formatString: 0%
+		lineageTag: efd66e51-1efa-5dc9-bbbd-02d7c3f6b43f
+
+	measure 'Went qualified' = CALCULATE(SUM('Next year'[Share]), 'Next year'[Then] = "Qualified")
+		formatString: 0%
+		lineageTag: 2bc3dc90-ca8a-5bf9-b97c-8e241dc5e138
+
+	measure 'Went failed' = CALCULATE(SUM('Next year'[Share]), 'Next year'[Then] IN {"Failed", "Not finished"})
+		formatString: 0%
+		lineageTag: ef440fc9-5244-5888-97df-6a8a4be2b3ee
+
+	column Sort
+		dataType: int64
+		isHidden
+		lineageTag: 83d4f176-9ada-52b4-97e4-cd8871770702
+		summarizeBy: none
+		sourceColumn: sort
+
+	column 'This year'
+		dataType: string
+		lineageTag: 1808217f-ac38-5259-8b46-0ed7060ae017
+		summarizeBy: none
+		sourceColumn: this_year
+		sortByColumn: Sort
+
+	column Then
+		dataType: string
+		lineageTag: 535aae07-7421-5f51-a39a-d20d73b5d513
+		summarizeBy: none
+		sourceColumn: next_year
+
+	column Times
+		dataType: int64
+		lineageTag: 0bd28b59-5216-543f-bbf0-b44ece8b2c0b
+		summarizeBy: none
+		sourceColumn: times
+
+	column Share
+		dataType: double
+		isHidden
+		lineageTag: bdac186f-82ab-569f-8dc2-c7ec5a5b69fc
+		summarizeBy: none
+		sourceColumn: share
+
+	partition 'Next year' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\next_year.parquet"))
+				in
+				    Source

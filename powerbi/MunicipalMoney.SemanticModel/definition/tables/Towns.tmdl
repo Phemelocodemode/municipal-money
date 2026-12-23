@@ -1,0 +1,36 @@
+table Towns
+	lineageTag: 6223e412-41fb-581d-a287-e32fa92524e6
+
+	column Code
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 572ae95b-bc7a-5063-82f7-d0d56833b43a
+		summarizeBy: none
+		sourceColumn: code
+
+	column Town
+		dataType: string
+		lineageTag: d290d424-462a-58af-8412-c91a751e1999
+		summarizeBy: none
+		sourceColumn: town
+
+	column Province
+		dataType: string
+		lineageTag: 6f1f447d-0952-56a0-b80f-42766d5282d2
+		summarizeBy: none
+		sourceColumn: province
+
+	column Kind
+		dataType: string
+		lineageTag: da237e81-8d68-5d29-8f51-bce3347ebb8c
+		summarizeBy: none
+		sourceColumn: kind
+
+	partition Towns = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\towns.parquet"))
+				in
+				    Source

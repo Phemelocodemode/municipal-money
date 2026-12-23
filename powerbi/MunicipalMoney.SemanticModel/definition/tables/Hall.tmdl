@@ -1,0 +1,104 @@
+table Hall
+	lineageTag: 0d50eee9-8433-5197-8f00-cea24e232c71
+
+	measure 'Graphic: town hall' =
+			VAR _k = SELECTEDVALUE(Towns[Code], "CPT") VAR _name = CALCULATE(MAX(Towns[Town]), ALL(Towns), Towns[Code] = _k)
+			VAR _d = CALCULATE(MAX(Hall[Days left]), Hall[Code] = _k) VAR _pd = CALCULATE(MAX(Hall[Peer days]), Hall[Code] = _k) VAR _r = CALCULATE(MAX(Hall[Audit]), Hall[Code] = _k) VAR _w = CALCULATE(MAX(Hall[Wages]), Hall[Code] = _k) VAR _pw = CALCULATE(MAX(Hall[Peer wages]), Hall[Code] = _k) VAR _g = CALCULATE(MAX(Hall[Against]), Hall[Code] = _k) VAR _gs = CALCULATE(MAX(Hall[Against share]), Hall[Code] = _k) VAR _pg = CALCULATE(MAX(Hall[Peer against]), Hall[Code] = _k) VAR _o = CALCULATE(MAX(Hall[Owed]), Hall[Code] = _k) VAR _os = CALCULATE(MAX(Hall[Owed share]), Hall[Code] = _k) VAR _po = CALCULATE(MAX(Hall[Peer owed]), Hall[Code] = _k)
+			VAR _flags = CONCATENATEX(FILTER(ALL(Flags), Flags[Code] = _k), VAR _i = Flags[Year] - 2011 VAR _x = 34 + _i * 55 RETURN "<path d='M" & _x & ",96 h40 l-20,34z' fill='" & SWITCH(Flags[Result], "Clean", "#0E9384", "Good, with findings", "#8FD3C7", "Qualified", "#F6A26B", "Failed", "#D6336C", "Not finished", "#B4C0C0") & "'/><text x='" & (_x + 20) & "' y='148' font-family='Trebuchet MS' font-size='11' text-anchor='middle' fill='#4F7072'>" & Flags[Year] & "</text>")
+			VAR _hand = IF(ISBLANK(_d), 0, INT(MAX(0, MIN(_d, 90)) * 4))
+			VAR _svg = "<svg xmlns='http://www.w3.org/2000/svg' width='880' height='720' viewBox='0 0 880 720'>" & "<text x='24' y='46' font-family='Trebuchet MS,Segoe UI' font-size='30' font-weight='800' fill='#123F42' text-anchor='start'>Look up your municipality</text>" & "<text x='24' y='74' font-family='Trebuchet MS,Segoe UI' font-size='14' font-weight='400' fill='#4F7072' text-anchor='start'>Fifteen years of audits on the flags, and the year to June 2025 in the windows</text>" & "<path d='M20,94 Q440,104 860,94' stroke='#123F42' stroke-width='2' fill='none'/>" & _flags & "<path d='M356,250 h168 v110 h-168z' fill='#F6A26B'/><path d='M342,252 L440,176 L538,252Z' fill='#123F42'/><rect x='60' y='352' width='760' height='330' fill='#FFD9BD'/><path d='M40,354 L440,300 L840,354Z' fill='#123F42'/><rect x='40' y='352' width='800' height='14' fill='#123F42'/><path d='M20,682 H860 M40,694 H840' stroke='#123F42' stroke-width='8' stroke-linecap='round'/><circle cx='440' cy='262' r='50' fill='#FFFFFF' stroke='#123F42' stroke-width='6'/>" & "<circle cx='440' cy='262' r='42' fill='none' stroke='#C9E4E1' stroke-width='7'/><circle cx='440' cy='262' r='42' fill='none' stroke='" & IF(_d < 30, "#D6336C", "#0E9384") & "' stroke-width='7' pathLength='360' stroke-dasharray='" & _hand & " 400' transform='rotate(-90 440 262)'/>" & "<text x='440' y='268' font-family='Trebuchet MS,Segoe UI' font-size='27' font-weight='800' fill='#123F42' text-anchor='middle'>" & IF(ISBLANK(_d), "?", FORMAT(_d, "0", "en-US")) & "</text>" & "<text x='440' y='284' font-family='Trebuchet MS,Segoe UI' font-size='10' font-weight='700' fill='#4F7072' text-anchor='middle'>days of cash</text>" & "<text x='552' y='252' font-family='Trebuchet MS,Segoe UI' font-size='13' font-weight='600' fill='#123F42' text-anchor='start'>" & "Similar places: " & FORMAT(_pd, "0", "en-US") & " days" & "</text>" & "<text x='552' y='270' font-family='Trebuchet MS,Segoe UI' font-size='12' font-weight='400' fill='#4F7072' text-anchor='start'>A full circle is 90 days</text>" & "<rect x='150' y='380' width='580' height='40' rx='6' fill='#FFFFFF'/>" & "<text x='440' y='408' font-family='Trebuchet MS,Segoe UI' font-size='21' font-weight='800' fill='#123F42' text-anchor='middle'>" & UPPER(_name) & "</text>" & "<path d='M92,458 a96,30 0 0 1 192,0 v96 h-192z' fill='#FFFFFF' stroke='#123F42' stroke-width='3'/><rect x='84' y='552' width='208' height='9' rx='3' fill='#123F42'/>" & "<text x='188' y='466' font-family='Trebuchet MS,Segoe UI' font-size='13' font-weight='600' fill='#4F7072' text-anchor='middle'>Audit in 2025</text>" & "<text x='188' y='502' font-family='Trebuchet MS,Segoe UI' font-size='17' font-weight='800' fill='#123F42' text-anchor='middle'>" & _r & "</text>" & "<text x='188' y='530' font-family='Trebuchet MS,Segoe UI' font-size='12' font-weight='400' fill='#4F7072' text-anchor='middle'>" & "15 years on the flags" & "</text>" & "<path d='M344,458 a96,30 0 0 1 192,0 v96 h-192z' fill='#FFFFFF' stroke='#123F42' stroke-width='3'/><rect x='336' y='552' width='208' height='9' rx='3' fill='#123F42'/>" & "<text x='440' y='466' font-family='Trebuchet MS,Segoe UI' font-size='13' font-weight='600' fill='#4F7072' text-anchor='middle'>Customers owe it</text>" & "<text x='440' y='502' font-family='Trebuchet MS,Segoe UI' font-size='23' font-weight='800' fill='#123F42' text-anchor='middle'>" & IF(ISBLANK(_o), "Not sent in", IF(_o >= 1000000000, "R" & FORMAT(_o / 1000000000, "0.0", "en-US") & " billion", "R" & FORMAT(_o / 1000000, "#,0", "en-US") & " million")) & "</text>" & "<text x='440' y='530' font-family='Trebuchet MS,Segoe UI' font-size='12' font-weight='400' fill='#4F7072' text-anchor='middle'>" & IF(ISBLANK(_o), "no form for 2025", FORMAT(_os, "0%", "en-US") & " of a year. Similar: " & FORMAT(_po, "0%", "en-US")) & "</text>" & "<path d='M596,458 a96,30 0 0 1 192,0 v96 h-192z' fill='#FFFFFF' stroke='#123F42' stroke-width='3'/><rect x='588' y='552' width='208' height='9' rx='3' fill='#123F42'/>" & "<text x='692' y='466' font-family='Trebuchet MS,Segoe UI' font-size='13' font-weight='600' fill='#4F7072' text-anchor='middle'>Spent against the rules</text>" & "<text x='692' y='502' font-family='Trebuchet MS,Segoe UI' font-size='23' font-weight='800' fill='#123F42' text-anchor='middle'>" & IF((_g + 0) >= 1000000000, "R" & FORMAT((_g + 0) / 1000000000, "0.0", "en-US") & " billion", "R" & FORMAT((_g + 0) / 1000000, "#,0", "en-US") & " million") & "</text>" & "<text x='692' y='530' font-family='Trebuchet MS,Segoe UI' font-size='12' font-weight='400' fill='#4F7072' text-anchor='middle'>" & FORMAT(_gs, "0%", "en-US") & " of a year. Similar: " & FORMAT(_pg, "0%", "en-US") & "</text>" & "<text x='440' y='604' font-family='Trebuchet MS,Segoe UI' font-size='14' font-weight='600' fill='#123F42' text-anchor='middle'>Out of every R100 it pays out, wages take</text>" & "<text x='440' y='648' font-family='Trebuchet MS,Segoe UI' font-size='36' font-weight='800' fill='#123F42' text-anchor='middle'>" & "R" & FORMAT(_w * 100, "0", "en-US") & "</text>" & "<text x='440' y='670' font-family='Trebuchet MS,Segoe UI' font-size='12' font-weight='400' fill='#4F7072' text-anchor='middle'>" & "Similar places: R" & FORMAT(_pw * 100, "0", "en-US") & "</text>" & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(_svg, "%", "%25"), "#", "%23")
+		displayFolder: Graphics
+		lineageTag: 3eb3764c-0e6a-5410-8835-a8e138d415f0
+		dataCategory: ImageUrl
+
+	column Code
+		dataType: string
+		isHidden
+		lineageTag: 95f1793c-fb78-5de8-bcb9-c934debcd2ae
+		summarizeBy: none
+		sourceColumn: code
+
+	column Audit
+		dataType: string
+		lineageTag: 5d1c7756-dbfe-58ac-94c3-3d0b025bc0fa
+		summarizeBy: none
+		sourceColumn: result
+
+	column 'Days left'
+		dataType: double
+		isHidden
+		lineageTag: 623b130f-0127-5568-939f-238bc5f782f9
+		summarizeBy: none
+		sourceColumn: days
+
+	column Wages
+		dataType: double
+		isHidden
+		lineageTag: ea9be0b8-1cc8-5f85-be50-a7c60d6feb95
+		summarizeBy: none
+		sourceColumn: wage_share
+
+	column Against
+		dataType: double
+		isHidden
+		lineageTag: 33bcce29-2b04-5041-86fd-5f51f1a42bb8
+		summarizeBy: none
+		sourceColumn: against
+
+	column 'Against share'
+		dataType: double
+		isHidden
+		lineageTag: c64926f5-9e90-5fe8-b48e-b441f90385d9
+		summarizeBy: none
+		sourceColumn: against_share
+
+	column Owed
+		dataType: double
+		isHidden
+		lineageTag: e5154d24-7b85-5432-a681-3b33bbc6dd2c
+		summarizeBy: none
+		sourceColumn: owed
+
+	column 'Owed share'
+		dataType: double
+		isHidden
+		lineageTag: 1f8e2a51-da75-532e-b8a7-8a0bab0c01c7
+		summarizeBy: none
+		sourceColumn: owed_share
+
+	column 'Peer days'
+		dataType: double
+		isHidden
+		lineageTag: 4e638d43-a46f-5a86-bdd9-33531dba5845
+		summarizeBy: none
+		sourceColumn: peer_days
+
+	column 'Peer wages'
+		dataType: double
+		isHidden
+		lineageTag: b599d230-e06e-5e73-986f-9c4d1af85531
+		summarizeBy: none
+		sourceColumn: peer_wages
+
+	column 'Peer against'
+		dataType: double
+		isHidden
+		lineageTag: f61a719d-8911-55d7-8fef-a9acfe64b79a
+		summarizeBy: none
+		sourceColumn: peer_against
+
+	column 'Peer owed'
+		dataType: double
+		isHidden
+		lineageTag: e5fa33dd-7ab7-5017-9680-b7861b37023c
+		summarizeBy: none
+		sourceColumn: peer_owed
+
+	partition Hall = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\hall.parquet"))
+				in
+				    Source

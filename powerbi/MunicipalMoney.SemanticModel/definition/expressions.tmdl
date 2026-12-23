@@ -1,0 +1,4 @@
+expression DataFolder = "C:\municipal-money\data\report" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3f4248f3-12c9-547f-9262-428bde1731eb
+
+	annotation PBI_ResultType = Text

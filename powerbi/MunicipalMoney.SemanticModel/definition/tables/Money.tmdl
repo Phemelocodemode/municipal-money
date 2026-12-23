@@ -1,0 +1,69 @@
+table Money
+	lineageTag: a69dad3e-a427-5291-8dd7-3ebb99e1c1de
+
+	/// Days that the cash in the bank would last if no more came in. The middle municipality
+	measure 'Days of cash' = CALCULATE(MEDIAN(Money[Days left]), Money[Year] = 2025)
+		formatString: 0
+		lineageTag: 4382b7ed-1ea4-59cb-a9d0-213ba51e554f
+
+	measure Municipalities = CALCULATE(COUNTROWS(Money), Money[Year] = 2025)
+		formatString: 0
+		lineageTag: 24065c2c-36e2-5065-9f42-e094fbfc07f7
+
+	measure 'Graphic: towers' =
+			VAR _d0 = CALCULATE(MAX(Money[Days left]), ALL(Money), ALL(Towns), Money[Code] = "CPT", Money[Year] = 2025)
+			VAR _d1 = CALCULATE(MAX(Money[Days left]), ALL(Money), ALL(Towns), Money[Code] = "NMA", Money[Year] = 2025)
+			VAR _d2 = CALCULATE(MAX(Money[Days left]), ALL(Money), ALL(Towns), Money[Code] = "MAN", Money[Year] = 2025)
+			VAR _d3 = CALCULATE(MAX(Money[Days left]), ALL(Money), ALL(Towns), Money[Code] = "ETH", Money[Year] = 2025)
+			VAR _d4 = CALCULATE(MAX(Money[Days left]), ALL(Money), ALL(Towns), Money[Code] = "BUF", Money[Year] = 2025)
+			VAR _d5 = CALCULATE(MAX(Money[Days left]), ALL(Money), ALL(Towns), Money[Code] = "JHB", Money[Year] = 2025)
+			VAR _d6 = CALCULATE(MAX(Money[Days left]), ALL(Money), ALL(Towns), Money[Code] = "TSH", Money[Year] = 2025)
+			VAR _d7 = CALCULATE(MAX(Money[Days left]), ALL(Money), ALL(Towns), Money[Code] = "EKU", Money[Year] = 2025)
+			VAR _a = COUNTROWS(FILTER(ALL(Money), Money[Year] = 2025)) VAR _u = COUNTROWS(FILTER(ALL(Money), Money[Year] = 2025 && Money[Days left] < 30))
+			VAR _svg = "<svg xmlns='http://www.w3.org/2000/svg' width='880' height='440' viewBox='0 0 880 440'>" & "<text x='24' y='46' font-family='Trebuchet MS,Segoe UI' font-size='30' font-weight='800' fill='#123F42' text-anchor='start'>How long would the money last?</text>" & "<text x='24' y='74' font-family='Trebuchet MS,Segoe UI' font-size='14' font-weight='400' fill='#4F7072' text-anchor='start'>" & "If no more came in: days of cash in the eight metros, June 2025. A full tank is 90 days or more." & "</text>" & "<path d='M40,236 L32,372 M102,236 L110,372 M71,240 V372 M37,300 H105 M39,262 L107,330 M103,262 L35,330' stroke='#4F7072' stroke-width='4' fill='none'/><path d='M24,124 L71,98 L118,124Z' fill='#123F42'/><rect x='26' y='124' width='90' height='112' rx='6' fill='#FFFFFF' stroke='#123F42' stroke-width='3'/>" & "<rect x='29' y='" & (233 - INT(MIN(_d0, 90) / 90 * 106)) & "' width='84' height='" & INT(MIN(_d0, 90) / 90 * 106) & "' fill='" & IF(_d0 < 30, "#D6336C", "#3FA9D8") & "'/>" & "<rect x='44' y='158' width='54' height='34' rx='8' fill='#FFFFFF'/>" & "<text x='71' y='184' font-family='Trebuchet MS,Segoe UI' font-size='25' font-weight='800' fill='#123F42' text-anchor='middle'>" & FORMAT(_d0, "0", "en-US") & "</text>" & "<text x='71' y='394' font-family='Trebuchet MS,Segoe UI' font-size='12' font-weight='700' fill='#123F42' text-anchor='middle'>Cape Town</text>" & "<path d='M145,236 L137,372 M207,236 L215,372 M176,240 V372 M142,300 H210 M144,262 L212,330 M208,262 L140,330' stroke='#4F7072' stroke-width='4' fill='none'/><path d='M129,124 L176,98 L223,124Z' fill='#123F42'/><rect x='131' y='124' width='90' height='112' rx='6' fill='#FFFFFF' stroke='#123F42' stroke-width='3'/>" & "<rect x='134' y='" & (233 - INT(MIN(_d1, 90) / 90 * 106)) & "' width='84' height='" & INT(MIN(_d1, 90) / 90 * 106) & "' fill='" & IF(_d1 < 30, "#D6336C", "#3FA9D8") & "'/>" & "<rect x='149' y='158' width='54' height='34' rx='8' fill='#FFFFFF'/>" & "<text x='176' y='184' font-family='Trebuchet MS,Segoe UI' font-size='25' font-weight='800' fill='#123F42' text-anchor='middle'>" & FORMAT(_d1, "0", "en-US") & "</text>" & "<text x='176' y='394' font-family='Trebuchet MS,Segoe UI' font-size='12' font-weight='700' fill='#123F42' text-anchor='middle'>Nelson Mandela</text>" & "<path d='M250,236 L242,372 M312,236 L320,372 M281,240 V372 M247,300 H315 M249,262 L317,330 M313,262 L245,330' stroke='#4F7072' stroke-width='4' fill='none'/><path d='M234,124 L281,98 L328,124Z' fill='#123F42'/><rect x='236' y='124' width='90' height='112' rx='6' fill='#FFFFFF' stroke='#123F42' stroke-width='3'/>" & "<rect x='239' y='" & (233 - INT(MIN(_d2, 90) / 90 * 106)) & "' width='84' height='" & INT(MIN(_d2, 90) / 90 * 106) & "' fill='" & IF(_d2 < 30, "#D6336C", "#3FA9D8") & "'/>" & "<rect x='254' y='158' width='54' height='34' rx='8' fill='#FFFFFF'/>" & "<text x='281' y='184' font-family='Trebuchet MS,Segoe UI' font-size='25' font-weight='800' fill='#123F42' text-anchor='middle'>" & FORMAT(_d2, "0", "en-US") & "</text>" & "<text x='281' y='394' font-family='Trebuchet MS,Segoe UI' font-size='12' font-weight='700' fill='#123F42' text-anchor='middle'>Mangaung</text>" & "<path d='M355,236 L347,372 M417,236 L425,372 M386,240 V372 M352,300 H420 M354,262 L422,330 M418,262 L350,330' stroke='#4F7072' stroke-width='4' fill='none'/><path d='M339,124 L386,98 L433,124Z' fill='#123F42'/><rect x='341' y='124' width='90' height='112' rx='6' fill='#FFFFFF' stroke='#123F42' stroke-width='3'/>" & "<rect x='344' y='" & (233 - INT(MIN(_d3, 90) / 90 * 106)) & "' width='84' height='" & INT(MIN(_d3, 90) / 90 * 106) & "' fill='" & IF(_d3 < 30, "#D6336C", "#3FA9D8") & "'/>" & "<rect x='359' y='158' width='54' height='34' rx='8' fill='#FFFFFF'/>" & "<text x='386' y='184' font-family='Trebuchet MS,Segoe UI' font-size='25' font-weight='800' fill='#123F42' text-anchor='middle'>" & FORMAT(_d3, "0", "en-US") & "</text>" & "<text x='386' y='394' font-family='Trebuchet MS,Segoe UI' font-size='12' font-weight='700' fill='#123F42' text-anchor='middle'>eThekwini</text>" & "<path d='M460,236 L452,372 M522,236 L530,372 M491,240 V372 M457,300 H525 M459,262 L527,330 M523,262 L455,330' stroke='#4F7072' stroke-width='4' fill='none'/><path d='M444,124 L491,98 L538,124Z' fill='#123F42'/><rect x='446' y='124' width='90' height='112' rx='6' fill='#FFFFFF' stroke='#123F42' stroke-width='3'/>" & "<rect x='449' y='" & (233 - INT(MIN(_d4, 90) / 90 * 106)) & "' width='84' height='" & INT(MIN(_d4, 90) / 90 * 106) & "' fill='" & IF(_d4 < 30, "#D6336C", "#3FA9D8") & "'/>" & "<rect x='464' y='158' width='54' height='34' rx='8' fill='#FFFFFF'/>" & "<text x='491' y='184' font-family='Trebuchet MS,Segoe UI' font-size='25' font-weight='800' fill='#123F42' text-anchor='middle'>" & FORMAT(_d4, "0", "en-US") & "</text>" & "<text x='491' y='394' font-family='Trebuchet MS,Segoe UI' font-size='12' font-weight='700' fill='#123F42' text-anchor='middle'>Buffalo City</text>" & "<path d='M565,236 L557,372 M627,236 L635,372 M596,240 V372 M562,300 H630 M564,262 L632,330 M628,262 L560,330' stroke='#4F7072' stroke-width='4' fill='none'/><path d='M549,124 L596,98 L643,124Z' fill='#123F42'/><rect x='551' y='124' width='90' height='112' rx='6' fill='#FFFFFF' stroke='#123F42' stroke-width='3'/>" & "<rect x='554' y='" & (233 - INT(MIN(_d5, 90) / 90 * 106)) & "' width='84' height='" & INT(MIN(_d5, 90) / 90 * 106) & "' fill='" & IF(_d5 < 30, "#D6336C", "#3FA9D8") & "'/>" & "<rect x='569' y='158' width='54' height='34' rx='8' fill='#FFFFFF'/>" & "<text x='596' y='184' font-family='Trebuchet MS,Segoe UI' font-size='25' font-weight='800' fill='#123F42' text-anchor='middle'>" & FORMAT(_d5, "0", "en-US") & "</text>" & "<text x='596' y='394' font-family='Trebuchet MS,Segoe UI' font-size='12' font-weight='700' fill='#123F42' text-anchor='middle'>Johannesburg</text>" & "<path d='M670,236 L662,372 M732,236 L740,372 M701,240 V372 M667,300 H735 M669,262 L737,330 M733,262 L665,330' stroke='#4F7072' stroke-width='4' fill='none'/><path d='M654,124 L701,98 L748,124Z' fill='#123F42'/><rect x='656' y='124' width='90' height='112' rx='6' fill='#FFFFFF' stroke='#123F42' stroke-width='3'/>" & "<rect x='659' y='" & (233 - INT(MIN(_d6, 90) / 90 * 106)) & "' width='84' height='" & INT(MIN(_d6, 90) / 90 * 106) & "' fill='" & IF(_d6 < 30, "#D6336C", "#3FA9D8") & "'/>" & "<rect x='674' y='158' width='54' height='34' rx='8' fill='#FFFFFF'/>" & "<text x='701' y='184' font-family='Trebuchet MS,Segoe UI' font-size='25' font-weight='800' fill='#123F42' text-anchor='middle'>" & FORMAT(_d6, "0", "en-US") & "</text>" & "<text x='701' y='394' font-family='Trebuchet MS,Segoe UI' font-size='12' font-weight='700' fill='#123F42' text-anchor='middle'>Tshwane</text>" & "<path d='M775,236 L767,372 M837,236 L845,372 M806,240 V372 M772,300 H840 M774,262 L842,330 M838,262 L770,330' stroke='#4F7072' stroke-width='4' fill='none'/><path d='M759,124 L806,98 L853,124Z' fill='#123F42'/><rect x='761' y='124' width='90' height='112' rx='6' fill='#FFFFFF' stroke='#123F42' stroke-width='3'/>" & "<rect x='764' y='" & (233 - INT(MIN(_d7, 90) / 90 * 106)) & "' width='84' height='" & INT(MIN(_d7, 90) / 90 * 106) & "' fill='" & IF(_d7 < 30, "#D6336C", "#3FA9D8") & "'/>" & "<rect x='779' y='158' width='54' height='34' rx='8' fill='#FFFFFF'/>" & "<text x='806' y='184' font-family='Trebuchet MS,Segoe UI' font-size='25' font-weight='800' fill='#123F42' text-anchor='middle'>" & FORMAT(_d7, "0", "en-US") & "</text>" & "<text x='806' y='394' font-family='Trebuchet MS,Segoe UI' font-size='12' font-weight='700' fill='#123F42' text-anchor='middle'>Ekurhuleni</text>" & "<path d='M14,373 H866' stroke='#123F42' stroke-width='4' stroke-linecap='round'/>" & "<text x='24' y='426' font-family='Trebuchet MS,Segoe UI' font-size='16' font-weight='700' fill='#D6336C' text-anchor='start'>" & _u & " of the " & _a & " municipalities with figures had less than 30 days." & "</text>" & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(_svg, "%", "%25"), "#", "%23")
+		displayFolder: Graphics
+		lineageTag: 422bd214-aeed-56a6-9050-5c8a8488c648
+		dataCategory: ImageUrl
+
+	column Code
+		dataType: string
+		isHidden
+		lineageTag: 26526e16-c45c-52f9-93a7-c2581c21319a
+		summarizeBy: none
+		sourceColumn: code
+
+	column Year
+		dataType: int64
+		lineageTag: efaa5ba8-7045-50d5-b21a-142793bc5bca
+		summarizeBy: none
+		sourceColumn: year
+
+	column 'Days left'
+		dataType: double
+		isHidden
+		lineageTag: f1dce2b0-1211-54bc-aa1b-d0b2ef604352
+		summarizeBy: none
+		sourceColumn: days
+
+	column 'Group sort'
+		dataType: int64
+		isHidden
+		lineageTag: 1fe81536-5f20-5af9-9d1d-5c96090cce73
+		summarizeBy: none
+		sourceColumn: sort
+
+	column 'Days in the bank'
+		dataType: string
+		lineageTag: 528b964a-fc31-5526-9bd0-f410436a2c4d
+		summarizeBy: none
+		sourceColumn: days_left
+		sortByColumn: 'Group sort'
+
+	partition Money = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\money.parquet"))
+				in
+				    Source

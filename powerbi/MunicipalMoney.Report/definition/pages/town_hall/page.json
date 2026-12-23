@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "town_hall",
+  "displayName": "Look it up",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "trend",
+      "target": "hall",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "who_owes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "who_owes",
+      "target": "hall",
+      "type": "NoFilter"
+    },
+    {
+      "source": "who_owes",
+      "target": "trend",
+      "type": "NoFilter"
+    }
+  ]
+}

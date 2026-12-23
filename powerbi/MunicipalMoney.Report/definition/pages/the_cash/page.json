@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "the_cash",
+  "displayName": "The cash",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "by_province",
+      "target": "towers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "by_province",
+      "target": "owed",
+      "type": "NoFilter"
+    },
+    {
+      "source": "by_province",
+      "target": "groups",
+      "type": "DataFilter"
+    },
+    {
+      "source": "groups",
+      "target": "towers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "groups",
+      "target": "by_province",
+      "type": "NoFilter"
+    },
+    {
+      "source": "groups",
+      "target": "owed",
+      "type": "NoFilter"
+    },
+    {
+      "source": "owed",
+      "target": "towers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "owed",
+      "target": "by_province",
+      "type": "NoFilter"
+    },
+    {
+      "source": "owed",
+      "target": "groups",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+table Cashline
+	lineageTag: cc8ecf22-44db-579c-bd6d-b87bc93fbf01
+
+	measure 'This municipality' = VAR _k = SELECTEDVALUE(Towns[Code], "CPT") RETURN CALCULATE(MAX(Cashline[Days left]), Cashline[Code] = _k)
+		formatString: 0
+		lineageTag: 857c549a-200c-55cd-b8f8-e496e5a6c30d
+
+	measure 'Similar places' = VAR _k = SELECTEDVALUE(Towns[Code], "CPT") RETURN CALCULATE(MAX(Cashline[Peer days]), Cashline[Code] = _k)
+		formatString: 0
+		lineageTag: 3e5e953a-c01b-5327-97f9-665fbc75491d
+
+	column Code
+		dataType: string
+		isHidden
+		lineageTag: 837d64f6-d33b-5e4c-b491-d9c83713641e
+		summarizeBy: none
+		sourceColumn: code
+
+	column Year
+		dataType: int64
+		lineageTag: 3446579d-dac7-53a6-a0d8-4dd229042958
+		summarizeBy: none
+		sourceColumn: year
+
+	column 'Days left'
+		dataType: double
+		isHidden
+		lineageTag: 5a4b5c12-9653-5fb3-931a-736d9eefe4d6
+		summarizeBy: none
+		sourceColumn: days
+
+	column 'Peer days'
+		dataType: double
+		isHidden
+		lineageTag: 1abc140f-8dfa-526d-915d-1c3fa05f0caa
+		summarizeBy: none
+		sourceColumn: peer_days
+
+	partition Cashline = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\trend.parquet"))
+				in
+				    Source

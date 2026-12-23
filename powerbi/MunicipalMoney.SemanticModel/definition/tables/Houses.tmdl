@@ -1,0 +1,87 @@
+table Houses
+	lineageTag: 62702cda-594b-5ffd-ab28-33dec3720e3b
+
+	measure 'Clean audits' = CALCULATE(COUNTROWS(Houses), Houses[Result] = "Clean")
+		formatString: 0
+		lineageTag: 1bbc0f55-30d8-5b05-bf2e-0ed233f5727f
+
+	measure 'Good, with findings audits' = CALCULATE(COUNTROWS(Houses), Houses[Result] = "Good, with findings")
+		formatString: 0
+		lineageTag: c91eda1b-cd10-5488-a1da-ee14a8aca26e
+
+	measure 'Qualified audits' = CALCULATE(COUNTROWS(Houses), Houses[Result] = "Qualified")
+		formatString: 0
+		lineageTag: 10303847-00b4-5dae-ba76-8dc152e2a9c0
+
+	measure 'Failed audits' = CALCULATE(COUNTROWS(Houses), Houses[Result] = "Failed")
+		formatString: 0
+		lineageTag: 28117187-e537-5737-bc0e-f2681bd1dae6
+
+	measure 'Not finished audits' = CALCULATE(COUNTROWS(Houses), Houses[Result] = "Not finished")
+		formatString: 0
+		lineageTag: 6efe4077-5a17-5e7b-878f-52501a81e4d2
+
+	measure 'Graphic: town' =
+			VAR _y = SELECTEDVALUE(Years[Year], 2025)
+			VAR _t = FILTER(ALL(Houses), Houses[Year] = _y)
+			VAR _h = CONCATENATEX(_t, "<use href='#h" & Houses[Shape] & "' x='" & Houses[X] & "' y='" & Houses[Y] & "' fill='" & SWITCH(Houses[Result], "Clean", "#0E9384", "Good, with findings", "#8FD3C7", "Qualified", "#F6A26B", "Failed", "#D6336C", "Not finished", "#B4C0C0") & "'/>")
+			VAR _c = COUNTROWS(FILTER(_t, Houses[Result] = "Clean")) VAR _n = COUNTROWS(_t)
+			VAR _svg = "<svg xmlns='http://www.w3.org/2000/svg' width='700' height='720' viewBox='0 0 700 720'>" & "<defs><g id='h0'><path d='M0,14 L8,5 L16,14 V32 H0Z'/><rect x='6' y='22' width='5' height='10' fill='#FFFFFF'/><rect x='6' y='14' width='4' height='4' fill='#FFFFFF'/></g><g id='h1'><path d='M0,9 H16 V32 H0Z M-1,6 H17 V10 H-1Z'/><rect x='3' y='14' width='4' height='5' fill='#FFFFFF'/><rect x='10' y='14' width='4' height='5' fill='#FFFFFF'/><rect x='6' y='23' width='5' height='9' fill='#FFFFFF'/></g><g id='h2'><path d='M0,18 L16,8 V32 H0Z M11,3 h3 v8 h-3z'/><rect x='3' y='21' width='4' height='11' fill='#FFFFFF'/><rect x='10' y='17' width='4' height='5' fill='#FFFFFF'/></g></defs>" & "<text x='24' y='46' font-family='Trebuchet MS,Segoe UI' font-size='30' font-weight='800' fill='#123F42' text-anchor='start'>How clean are the books?</text>" & "<text x='24' y='74' font-family='Trebuchet MS,Segoe UI' font-size='14' font-weight='400' fill='#4F7072' text-anchor='start'>" & "Every house is a municipality, on its province's street. In " & _y & ", " & _c & " of " & _n & " got a clean audit." & "</text>" & "<rect x='24' y='92' width='14' height='14' rx='3' fill='#0E9384'/>" & "<text x='44' y='104' font-family='Trebuchet MS,Segoe UI' font-size='13' font-weight='600' fill='#123F42' text-anchor='start'>Clean</text>" & "<rect x='96' y='92' width='14' height='14' rx='3' fill='#8FD3C7'/>" & "<text x='116' y='104' font-family='Trebuchet MS,Segoe UI' font-size='13' font-weight='600' fill='#123F42' text-anchor='start'>Good, with findings</text>" & "<rect x='258' y='92' width='14' height='14' rx='3' fill='#F6A26B'/>" & "<text x='278' y='104' font-family='Trebuchet MS,Segoe UI' font-size='13' font-weight='600' fill='#123F42' text-anchor='start'>Qualified: parts are wrong</text>" & "<rect x='464' y='92' width='14' height='14' rx='3' fill='#D6336C'/>" & "<text x='484' y='104' font-family='Trebuchet MS,Segoe UI' font-size='13' font-weight='600' fill='#123F42' text-anchor='start'>Failed</text>" & "<rect x='540' y='92' width='14' height='14' rx='3' fill='#B4C0C0'/>" & "<text x='560' y='104' font-family='Trebuchet MS,Segoe UI' font-size='13' font-weight='600' fill='#123F42' text-anchor='start'>Not finished</text>" & "<path d='M146,209 H692' stroke='#C9E4E1' stroke-width='3'/><path d='M146,171 H692' stroke='#C9E4E1' stroke-width='3'/>" & "<text x='24' y='158' font-family='Trebuchet MS,Segoe UI' font-size='14' font-weight='700' fill='#123F42' text-anchor='start'>Eastern Cape</text>" & "<text x='24' y='173' font-family='Trebuchet MS,Segoe UI' font-size='11' font-weight='400' fill='#4F7072' text-anchor='start'>" & COUNTROWS(FILTER(_t, Houses[Province] = "Eastern Cape" && Houses[Result] = "Clean")) + 0 & " of " & COUNTROWS(FILTER(_t, Houses[Province] = "Eastern Cape")) & " clean" & "</text>" & "<path d='M146,256 H692' stroke='#C9E4E1' stroke-width='3'/>" & "<text x='24' y='243' font-family='Trebuchet MS,Segoe UI' font-size='14' font-weight='700' fill='#123F42' text-anchor='start'>Free State</text>" & "<text x='24' y='258' font-family='Trebuchet MS,Segoe UI' font-size='11' font-weight='400' fill='#4F7072' text-anchor='start'>" & COUNTROWS(FILTER(_t, Houses[Province] = "Free State" && Houses[Result] = "Clean")) + 0 & " of " & COUNTROWS(FILTER(_t, Houses[Province] = "Free State")) & " clean" & "</text>" & "<path d='M146,303 H692' stroke='#C9E4E1' stroke-width='3'/>" & "<text x='24' y='290' font-family='Trebuchet MS,Segoe UI' font-size='14' font-weight='700' fill='#123F42' text-anchor='start'>Gauteng</text>" & "<text x='24' y='305' font-family='Trebuchet MS,Segoe UI' font-size='11' font-weight='400' fill='#4F7072' text-anchor='start'>" & COUNTROWS(FILTER(_t, Houses[Province] = "Gauteng" && Houses[Result] = "Clean")) + 0 & " of " & COUNTROWS(FILTER(_t, Houses[Province] = "Gauteng")) & " clean" & "</text>" & "<path d='M146,388 H692' stroke='#C9E4E1' stroke-width='3'/><path d='M146,350 H692' stroke='#C9E4E1' stroke-width='3'/>" & "<text x='24' y='337' font-family='Trebuchet MS,Segoe UI' font-size='14' font-weight='700' fill='#123F42' text-anchor='start'>KwaZulu-Natal</text>" & "<text x='24' y='352' font-family='Trebuchet MS,Segoe UI' font-size='11' font-weight='400' fill='#4F7072' text-anchor='start'>" & COUNTROWS(FILTER(_t, Houses[Province] = "KwaZulu-Natal" && Houses[Result] = "Clean")) + 0 & " of " & COUNTROWS(FILTER(_t, Houses[Province] = "KwaZulu-Natal")) & " clean" & "</text>" & "<path d='M146,435 H692' stroke='#C9E4E1' stroke-width='3'/>" & "<text x='24' y='422' font-family='Trebuchet MS,Segoe UI' font-size='14' font-weight='700' fill='#123F42' text-anchor='start'>Limpopo</text>" & "<text x='24' y='437' font-family='Trebuchet MS,Segoe UI' font-size='11' font-weight='400' fill='#4F7072' text-anchor='start'>" & COUNTROWS(FILTER(_t, Houses[Province] = "Limpopo" && Houses[Result] = "Clean")) + 0 & " of " & COUNTROWS(FILTER(_t, Houses[Province] = "Limpopo")) & " clean" & "</text>" & "<path d='M146,482 H692' stroke='#C9E4E1' stroke-width='3'/>" & "<text x='24' y='469' font-family='Trebuchet MS,Segoe UI' font-size='14' font-weight='700' fill='#123F42' text-anchor='start'>Mpumalanga</text>" & "<text x='24' y='484' font-family='Trebuchet MS,Segoe UI' font-size='11' font-weight='400' fill='#4F7072' text-anchor='start'>" & COUNTROWS(FILTER(_t, Houses[Province] = "Mpumalanga" && Houses[Result] = "Clean")) + 0 & " of " & COUNTROWS(FILTER(_t, Houses[Province] = "Mpumalanga")) & " clean" & "</text>" & "<path d='M146,529 H692' stroke='#C9E4E1' stroke-width='3'/>" & "<text x='24' y='516' font-family='Trebuchet MS,Segoe UI' font-size='14' font-weight='700' fill='#123F42' text-anchor='start'>North West</text>" & "<text x='24' y='531' font-family='Trebuchet MS,Segoe UI' font-size='11' font-weight='400' fill='#4F7072' text-anchor='start'>" & COUNTROWS(FILTER(_t, Houses[Province] = "North West" && Houses[Result] = "Clean")) + 0 & " of " & COUNTROWS(FILTER(_t, Houses[Province] = "North West")) & " clean" & "</text>" & "<path d='M146,614 H692' stroke='#C9E4E1' stroke-width='3'/><path d='M146,576 H692' stroke='#C9E4E1' stroke-width='3'/>" & "<text x='24' y='563' font-family='Trebuchet MS,Segoe UI' font-size='14' font-weight='700' fill='#123F42' text-anchor='start'>Northern Cape</text>" & "<text x='24' y='578' font-family='Trebuchet MS,Segoe UI' font-size='11' font-weight='400' fill='#4F7072' text-anchor='start'>" & COUNTROWS(FILTER(_t, Houses[Province] = "Northern Cape" && Houses[Result] = "Clean")) + 0 & " of " & COUNTROWS(FILTER(_t, Houses[Province] = "Northern Cape")) & " clean" & "</text>" & "<path d='M146,699 H692' stroke='#C9E4E1' stroke-width='3'/><path d='M146,661 H692' stroke='#C9E4E1' stroke-width='3'/>" & "<text x='24' y='648' font-family='Trebuchet MS,Segoe UI' font-size='14' font-weight='700' fill='#123F42' text-anchor='start'>Western Cape</text>" & "<text x='24' y='663' font-family='Trebuchet MS,Segoe UI' font-size='11' font-weight='400' fill='#4F7072' text-anchor='start'>" & COUNTROWS(FILTER(_t, Houses[Province] = "Western Cape" && Houses[Result] = "Clean")) + 0 & " of " & COUNTROWS(FILTER(_t, Houses[Province] = "Western Cape")) & " clean" & "</text>" & _h & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(_svg, "%", "%25"), "#", "%23")
+		displayFolder: Graphics
+		lineageTag: 3f60ae35-96f7-5341-95e5-bf6c71fd8a45
+		dataCategory: ImageUrl
+
+	column Year
+		dataType: int64
+		lineageTag: 8c46abf6-8822-591d-9b6b-0f4013633dca
+		summarizeBy: none
+		sourceColumn: year
+
+	column Code
+		dataType: string
+		isHidden
+		lineageTag: 17089aa8-f36b-5d69-8635-f088f7c769ef
+		summarizeBy: none
+		sourceColumn: code
+
+	column Province
+		dataType: string
+		lineageTag: ca9eb233-7e98-5c41-97dc-f9176a291ad9
+		summarizeBy: none
+		sourceColumn: province
+
+	column Result
+		dataType: string
+		lineageTag: bedef88b-c08d-517b-9a45-f3d9e7d77fd3
+		summarizeBy: none
+		sourceColumn: result
+
+	column X
+		dataType: int64
+		isHidden
+		lineageTag: a82797d2-bf2d-5791-88da-d3fb64df3772
+		summarizeBy: none
+		sourceColumn: x
+
+	column Y
+		dataType: int64
+		isHidden
+		lineageTag: 79eb85d5-17f2-537e-ac5c-95288e04c68f
+		summarizeBy: none
+		sourceColumn: y
+
+	column Shape
+		dataType: int64
+		isHidden
+		lineageTag: 7b4ed09a-2fa2-5067-b45d-ec7adc49967a
+		summarizeBy: none
+		sourceColumn: shape
+
+	partition Houses = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\houses.parquet"))
+				in
+				    Source

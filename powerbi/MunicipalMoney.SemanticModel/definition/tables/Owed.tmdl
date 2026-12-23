@@ -1,0 +1,40 @@
+table Owed
+	lineageTag: 0c67f43b-777c-5976-b864-3a095e24768d
+
+	measure 'Owed, millions' = VAR _k = SELECTEDVALUE(Towns[Code], "CPT") RETURN CALCULATE(SUM(Owed[Rand]), Owed[Code] = _k, Owed[Year] = 2025) / 1000000
+		formatString: \R#,0"m"
+		lineageTag: 38f1464a-b753-56d7-adaf-cdd15f35f339
+
+	column Code
+		dataType: string
+		isHidden
+		lineageTag: 26fe8ea4-af74-5bd2-97ef-efee33e5b832
+		summarizeBy: none
+		sourceColumn: code
+
+	column Year
+		dataType: int64
+		lineageTag: a50348ab-bd0f-5ae5-9855-5b6a334610de
+		summarizeBy: none
+		sourceColumn: year
+
+	column Customer
+		dataType: string
+		lineageTag: 86ee79a7-895f-5e30-bdf8-c9b26da2b5fe
+		summarizeBy: none
+		sourceColumn: customer
+
+	column Rand
+		dataType: double
+		isHidden
+		lineageTag: 1cd511ec-0904-5c5d-9115-b88a8be7fd21
+		summarizeBy: none
+		sourceColumn: owed
+
+	partition Owed = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\owed.parquet"))
+				in
+				    Source

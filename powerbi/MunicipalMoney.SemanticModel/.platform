@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "MunicipalMoney"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dc030357-8e03-575f-80c0-3881a052cf9e"
+  }
+}
