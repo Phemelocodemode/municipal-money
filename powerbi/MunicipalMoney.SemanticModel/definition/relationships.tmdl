@@ -1,0 +1,3 @@
+relationship 301747f4-d341-534d-8325-43622faa8c9d
+	fromColumn: Money.Code
+	toColumn: Towns.Code

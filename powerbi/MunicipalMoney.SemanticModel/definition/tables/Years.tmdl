@@ -1,0 +1,17 @@
+table Years
+	lineageTag: 141205c2-6df9-5ff7-93e9-993a7b89c134
+
+	column Year
+		dataType: int64
+		isKey
+		lineageTag: 33a584ce-659c-5e63-b6d1-21bbe982f68d
+		summarizeBy: none
+		sourceColumn: Year
+
+	partition Years = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Year = Int64.Type], {{2018}, {2019}, {2020}, {2021}, {2022}, {2023}, {2024}, {2025}})
+				in
+				    Source

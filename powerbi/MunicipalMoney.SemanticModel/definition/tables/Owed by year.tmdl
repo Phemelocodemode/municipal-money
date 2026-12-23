@@ -1,0 +1,45 @@
+table 'Owed by year'
+	lineageTag: 6a82bfa5-8fa7-57c5-bbd4-ceec212b5b9c
+
+	measure 'Households owe' = CALCULATE(SUM('Owed by year'[Owed]), 'Owed by year'[Customer] = "Households") / 1000000000
+		formatString: \R0"bn"
+		lineageTag: 457d283e-08ff-5870-9f46-68215ba02734
+
+	measure 'Business owe' = CALCULATE(SUM('Owed by year'[Owed]), 'Owed by year'[Customer] = "Business") / 1000000000
+		formatString: \R0"bn"
+		lineageTag: fd28df50-feef-53a9-bf40-a68648866f2f
+
+	measure 'Government owe' = CALCULATE(SUM('Owed by year'[Owed]), 'Owed by year'[Customer] = "Government") / 1000000000
+		formatString: \R0"bn"
+		lineageTag: 3768cde0-7b3e-503b-970f-be297c3ff85a
+
+	measure 'Other owe' = CALCULATE(SUM('Owed by year'[Owed]), 'Owed by year'[Customer] = "Other") / 1000000000
+		formatString: \R0"bn"
+		lineageTag: 5cec498d-39ad-53d5-a8de-e6b7d0bf4407
+
+	column Year
+		dataType: int64
+		lineageTag: 1d05fc4c-1bb8-5c76-bd91-2a37f0b97d52
+		summarizeBy: none
+		sourceColumn: year
+
+	column Customer
+		dataType: string
+		lineageTag: a996b88d-ca39-573d-9040-c2b13054536c
+		summarizeBy: none
+		sourceColumn: customer
+
+	column Owed
+		dataType: double
+		isHidden
+		lineageTag: d78bee6f-5b20-5f7e-abef-ac7f0e393fc2
+		summarizeBy: none
+		sourceColumn: owed
+
+	partition 'Owed by year' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\owed_by_year.parquet"))
+				in
+				    Source
