@@ -5,8 +5,7 @@ Treasury's web service, cleans them, and puts them in a Power BI report where yo
 Python, **a public web API**, **DuckDB SQL** and **Power BI**.
 
 **The data is real.** It comes from [Municipal Money](https://municipaldata.treasury.gov.za), a public service of National
-Treasury, fetched on 23 December 2026. Years end in June, so 2025 is July 2024 to June 2025. Built with AI assistance (Claude
-Code).
+Treasury, fetched on 23 December 2026. Years end in June, so 2025 is July 2024 to June 2025.
 
 ![Power BI: a town of 257 houses coloured by audit result](docs/report-page-1.png)
 
